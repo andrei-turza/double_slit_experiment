@@ -1,1 +1,3 @@
-print("Hello World")
+def main():
+    """Run the application."""
+    pass
