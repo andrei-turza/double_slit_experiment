@@ -13,4 +13,31 @@ class ComplexNumber:
         self.imaginary = imaginary
 
     def __add__(self, other):
+        if not isinstance(other, ComplexNumber):
+            return NotImplemented
         return ComplexNumber(self.real + other.real, self.imaginary + other.imaginary)
+
+    def __sub__(self, other):
+        if not isinstance(other, ComplexNumber):
+            return NotImplemented
+        return ComplexNumber(self.real - other.real, self.imaginary - other.imaginary)
+
+    def __mul__(self, other):
+        if not isinstance(other, ComplexNumber):
+            return NotImplemented
+        return ComplexNumber(self.real * other.real - self.imaginary * other.imaginary, self.real * other.imaginary + self.imaginary * other.real)
+
+    def __truediv__(self, other):
+        if not isinstance(other, ComplexNumber):
+            return NotImplemented
+
+        a, b = self.real, self.imaginary
+        c, d = other.real, other.imaginary
+
+        denominator = c ** 2 + d ** 2
+        if denominator == 0:
+            raise ZeroDivisionError("cannot divide by zero")
+
+        real = (a * c + b * d) / denominator
+        imaginary = (b * c - a * d) / denominator
+        return ComplexNumber(real, imaginary)

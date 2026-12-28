@@ -37,3 +37,27 @@ def test_add():
 
     assert (result.real, result.imaginary) == (4, 6)
     assert (first.real, first.imaginary) == (1, 2)
+
+def test_add_rejects_other_type():
+    with pytest.raises(TypeError):
+        ComplexNumber(1, 2) + 5
+
+def test_sub():
+    result = ComplexNumber(5, 7) - ComplexNumber(2, 3)
+    assert (result.real, result.imaginary) == (3, 4)
+
+
+def test_mul():
+    result = ComplexNumber(1, 2) * ComplexNumber(3, 4)
+    assert (result.real, result.imaginary) == (-5, 10)
+
+
+def test_truediv():
+    result = ComplexNumber(-5, 10) / ComplexNumber(3, 4)
+    assert result.real == pytest.approx(1)
+    assert result.imaginary == pytest.approx(2)
+
+
+def test_truediv_by_zero():
+    with pytest.raises(ZeroDivisionError):
+        ComplexNumber(1, 1) / ComplexNumber(0, 0)
