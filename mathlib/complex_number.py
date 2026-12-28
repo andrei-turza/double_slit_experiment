@@ -1,6 +1,7 @@
 import math
 class ComplexNumber:
     def __init__(self, real, imaginary = 0.0):
+        """Initialize a complex number from its real and imaginary parts."""
         if not isinstance(real, (int, float)) or isinstance (real, bool):
             raise TypeError("real must be a number")
         if not math.isfinite(real):
@@ -13,21 +14,25 @@ class ComplexNumber:
         self.imaginary = imaginary
 
     def __add__(self, other):
+        """Return the sum of this number and another complex number."""
         if not isinstance(other, ComplexNumber):
             return NotImplemented
         return ComplexNumber(self.real + other.real, self.imaginary + other.imaginary)
 
     def __sub__(self, other):
+        """Return the difference between this number and another complex number."""
         if not isinstance(other, ComplexNumber):
             return NotImplemented
         return ComplexNumber(self.real - other.real, self.imaginary - other.imaginary)
 
     def __mul__(self, other):
+        """Return the product of this number and another complex number."""
         if not isinstance(other, ComplexNumber):
             return NotImplemented
         return ComplexNumber(self.real * other.real - self.imaginary * other.imaginary, self.real * other.imaginary + self.imaginary * other.real)
 
     def __truediv__(self, other):
+        """Return the quotient, raising ZeroDivisionError if the divisor is zero."""
         if not isinstance(other, ComplexNumber):
             return NotImplemented
 
@@ -43,6 +48,7 @@ class ComplexNumber:
         return ComplexNumber(real, imaginary)
 
     def conjugate(self):
+        """Return the complex conjugate of this number."""
         return ComplexNumber(self.real, -self.imaginary)
 
     def modulus(self):
