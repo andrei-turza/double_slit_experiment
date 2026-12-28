@@ -41,3 +41,18 @@ class ComplexNumber:
         real = (a * c + b * d) / denominator
         imaginary = (b * c - a * d) / denominator
         return ComplexNumber(real, imaginary)
+
+    def conjugate(self):
+        return ComplexNumber(self.real, -self.imaginary)
+
+    def modulus(self):
+        """Return the distance of the number from the origin."""
+        return math.hypot(self.real, self.imaginary)
+
+    def exp(self):
+        """Return e raised to the power of this number."""
+        magnitude = math.exp(self.real)
+        return ComplexNumber(
+            magnitude * math.cos(self.imaginary),
+            magnitude * math.sin(self.imaginary),
+        )

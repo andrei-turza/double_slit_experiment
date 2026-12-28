@@ -1,4 +1,5 @@
 import pytest
+import math
 
 from mathlib.complex_number import ComplexNumber
 
@@ -61,3 +62,19 @@ def test_truediv():
 def test_truediv_by_zero():
     with pytest.raises(ZeroDivisionError):
         ComplexNumber(1, 1) / ComplexNumber(0, 0)
+
+def test_conjugate():
+    number = ComplexNumber(3, 4)
+
+    result = number.conjugate()
+
+    assert (result.real, result.imaginary) == (3, -4)
+    assert (number.real, number.imaginary) == (3, 4)
+
+def test_modulus():
+    assert ComplexNumber(3, 4).modulus() == 5
+
+def test_exp():
+    result = ComplexNumber(0, math.pi).exp()
+    assert result.real == pytest.approx(-1)
+    assert result.imaginary == pytest.approx(0, abs=1e-12)
